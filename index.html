@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@100..900&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:white;
+overflow:hidden;
+}
+
+/* content */
+.container{
+text-align:center;
+padding:30px;
+color:#0b3d1c;
+max-width:700px;
+font-family: "Noto Serif Bengali", serif;
+}
+
+/* heading */
+h1{
+font-size:36px;
+margin-bottom:20px;
+color:#0b3d1c;
+font-family: "Tiro Bangla", serif;
+}
+
+/* paragraph */
+p{
+font-size:12px;
+line-height:1.8;
+color:#0b3d1c;
+font-family: "Noto Serif Bengali", serif;
+}
+
+/* sparkle container */
+.sparkles{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+/* sparkle particle */
+.star{
+position:absolute;
+width:6px;
+height:6px;
+background:#0b3d1c;
+border-radius:50%;
+opacity:0;
+animation:sparkle 3s linear infinite;
+}
+
+/* sparkle animation */
+@keyframes sparkle{
+0%{
+opacity:0;
+transform:translateY(0) scale(0.5);
+}
+50%{
+opacity:1;
+transform:translateY(-25px) scale(1);
+}
+100%{
+opacity:0;
+transform:translateY(-50px) scale(0.5);
+}
+}
+
+/* mobile responsive */
+@media(max-width:600px){
+
+h1{
+font-size:40px;
+}
+
+p{
+font-size:16px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sparkles" id="sparkles"></div>
+
+<div class="container">
+
+<h1>ঈদ মোবারক</h1>
+
+<p>
+পবিত্র ঈদের শুভক্ষণে সবাইকে জানাই আন্তরিক ঈদ মোবারক। মহান আল্লাহ আমাদের সকল ইবাদত কবুল করুন, আমাদের হৃদয়কে পবিত্র করুন এবং আমাদের জীবনকে তাঁর রহমত, মাগফিরাত ও বরকতে ভরিয়ে দিন। ঈদের আনন্দ আমাদের সবার মাঝে ভ্রাতৃত্ব, ভালোবাসা ও সহমর্মিতা বৃদ্ধি করুক। আল্লাহ আমাদের দেশ ও জাতিকে শান্তি, সমৃদ্ধি ও কল্যাণ দান করুন। সবার জীবন হোক সুখী ও সুন্দর।
+</p>
+
+</div>
+
+<script>
+
+const container = document.getElementById("sparkles");
+
+function createStar(){
+
+const star = document.createElement("div");
+star.classList.add("star");
+
+star.style.left = Math.random()*100 + "vw";
+star.style.top = Math.random()*100 + "vh";
+
+star.style.animationDuration = (2 + Math.random()*3) + "s";
+
+container.appendChild(star);
+
+setTimeout(()=>{
+star.remove();
+},4000);
+
+}
+
+setInterval(createStar,120);
+
+</script>
+
+</body>
+</html>
